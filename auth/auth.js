@@ -61,6 +61,8 @@ const { publicKey, privateKey } = generateKeyPairSync("rsa", {
 const publicKeyLike = await importSPKI(publicKey, "RS256");
 const privateKeyLike = await importPKCS8(privateKey, "RS256");
 
+console.log("[auth] generated new RSA keypair pubkey", publicKey);
+
 // Build JWKS response (public only)
 const jwk = await exportJWK(publicKeyLike);
 const jwkWithMeta = {
